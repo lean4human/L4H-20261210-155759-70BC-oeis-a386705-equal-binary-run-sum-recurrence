@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-155759-70BC-oeis-a386705-equal-binary-run-sum-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $S_n$ be the set of positive even integers with exactly $2n$ binary digits such that each maximal run of zeros has the same length as the maximal run of ones immediately preceding it. Let $a(n)$ be the sum of the integers in $S_n$, each counted once.\n\nThe conjecture states that\n\n$$a(1)=2,\\qquad a(2)=22,\\qquad a(3)=192.$$\n\nand that for every integer $n\\ge 4$,\n\n$$a(n)=12a(n-1)-36a(n-2)+32a(n-3).$$",
+          "title": "Recurrence conjecture for sums of integers with equal paired binary runs (OEIS A386705)",
+          "value": "The recurrence determines the sum in each bit length from three previous sums, starting with the three stated initial values."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $S_n$ 为满足以下条件的正偶数所成的集合。其二进制展开恰有 $2n$ 位，且每段极大的连续 $0$ 都与紧邻在它前面的那段极大的连续 $1$ 等长。令 $a(n)$ 为 $S_n$ 中所有整数之和，每个整数只计一次。\n\n猜想断言\n\n$$a(1)=2,\\qquad a(2)=22,\\qquad a(3)=192.$$\n\n且对每个整数 $n\\ge 4$，恒有\n\n$$a(n)=12a(n-1)-36a(n-2)+32a(n-3).$$",
+          "title": "二进制游程成对等长的整数和递推猜想（OEIS A386705）",
+          "value": "给定三个初值后，这条递推由前三项和确定每种位长对应的整数和。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paolo Xausa"
+        ],
+        "locator": "A386705, FORMULA (%F), the line beginning “Empirical”. NAME (%N) defines the sum and OFFSET (%O) gives the starting index 1.",
+        "path": "README.md",
+        "prior_credit": "Paolo Xausa is credited on OEIS A386705, whose FORMULA field labels the third-order recurrence empirical. The COMMENTS field identifies the sums as the row sums of A166751 grouped by bit length. Trureturing proves all three initial values and every recurrence instance for $n\\ge 4$ in the cited theorem D5.S1.Digit.EqualBinaryRunBridge.full_claim.",
+        "revision": "dedf75759102df73ce508ee6266279e04eceda37",
+        "sha256": "d55c9b9a2e2b393e9b6be00b5911e5b054eec1921bdc817da96fd7a49d0739d7"
+      },
+      "state": "preparing",
+      "target_digest": "a8ef39b84e338f56fafd4449914371a47349fee70edb43f3b0342d373b1c0795"
+    }
+  }
 }
