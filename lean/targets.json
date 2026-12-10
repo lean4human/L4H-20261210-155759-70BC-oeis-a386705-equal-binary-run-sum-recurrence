@@ -24,6 +24,30 @@
           "value": "给定三个初值后，这条递推由前三项和确定每种位长对应的整数和。"
         }
       },
+      "review": {
+        "boundary_cases": "The three starting indices are 1, 2 and 3. For n ≥ 4 every predecessor is positive. The finite range excludes its upper endpoint, whose binary length would exceed 2n.",
+        "correspondence": {
+          "conclusion": "The complete target is the conjunction of a(1)=2, a(2)=22, a(3)=192 and the equality a(n)=12a(n-1)-36a(n-2)+32a(n-3) at every n ≥ 4.",
+          "correspondence": "The English and Chinese decoded statements and assumptions agree with the frozen README and the Lean target. The upstream definitions at lines 24–52 are identical up to declaration names, with full_claim proving the entire conjunction.",
+          "definitions": "Canonical most-significant-first binary digits are split into maximal equal-digit runs. The paired-run predicate and filtered finite set capture each eligible integer once, and the sum is ℤ-valued.",
+          "hypotheses": "The positive even integers have exactly 2n binary digits and every zero run matches the immediately preceding one run in length. The only recurrence guard is n ≥ 4.",
+          "reviewer": "site-review--iwXCThJBX1tc-9RBaZQEvXWtxwMIwVIP-1txgUDwbs",
+          "scope": "The fixed assertion follows archive lines 23–29. The source row-count description and A166751 context explain the definition. Related questions on minimal order, asymptotics, alternative bases and unequal ratios occur in the archive follow-up discussion.",
+          "source_statement": "A386705 NAME defines the literal positive even integer sum; FORMULA supplies an empirical third-order recurrence and its three initial values. OFFSET 1 fixes the index convention."
+        },
+        "dependencies": "The frozen target imports Mathlib and uses its digit, list and finite-set definitions. The fixed declaration mem_row_iff justifies the finite row bound, and full_claim supplies the exact complete result. Service elaboration and repository CI handle formal validation.",
+        "domains": "Positive integer source indices and eligible positive even integers are represented by natural numbers. All values of the row sum and signed recurrence arithmetic are in ℤ.",
+        "evidence": {
+          "audit_sha256": "39e5d973b8da76ca0a160c0365e18faca03472e0215947930ae324661017d7db",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6e0ee1e2c16cb87aff412ad841a4de7546cc6f2f74f3af344e5887a0f9a0fe68"
+        },
+        "nonvacuity": "The source provides concrete rows and an explicit four-term row at index 3. Positive indices admit binary words of n ones followed by n zeros. The universal guard has arbitrarily large admissible indices.",
+        "preparer": "site-publication-dedf75759102df73ce508ee6266279e04eceda37",
+        "reviewer": "site-review--iwXCThJBX1tc-9RBaZQEvXWtxwMIwVIP-1txgUDwbs",
+        "source_sha256": "d55c9b9a2e2b393e9b6be00b5911e5b054eec1921bdc817da96fd7a49d0739d7",
+        "target_digest": "a8ef39b84e338f56fafd4449914371a47349fee70edb43f3b0342d373b1c0795"
+      },
       "source": {
         "authors": [
           "Paolo Xausa"
@@ -34,7 +58,7 @@
         "revision": "dedf75759102df73ce508ee6266279e04eceda37",
         "sha256": "d55c9b9a2e2b393e9b6be00b5911e5b054eec1921bdc817da96fd7a49d0739d7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a8ef39b84e338f56fafd4449914371a47349fee70edb43f3b0342d373b1c0795"
     }
   }

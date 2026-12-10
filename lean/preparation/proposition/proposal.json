@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $S_n$ be the set of positive even integers with exactly $2n$ binary digits such that each maximal run of zeros has the same length as the maximal run of ones immediately preceding it.",
+      "id": "row-membership",
+      "lean_fragment": "def oeisA386705Literal (n m : ℕ) : Prop :=\n  0 < m ∧ Even m ∧ (oeisA386705Bits m).length = 2 * n ∧\n    oeisA386705Matched ((oeisA386705Bits m).splitBy (· == ·))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the binary expansion without leading zeros. A run is a maximal contiguous block of identical digits.",
+      "id": "canonical-runs",
+      "lean_fragment": "def oeisA386705Bits (m : ℕ) : List ℕ := (Nat.digits 2 m).reverse\n\ndef oeisA386705Matched : List (List ℕ) → Prop\n  | [] => True\n  | o :: z :: rest => (∀ d ∈ o, d = 1) ∧ (∀ d ∈ z, d = 0) ∧\n      o.length = z.length ∧ oeisA386705Matched rest\n  | [_] => False",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ be the sum of the integers in $S_n$, each counted once.",
+      "id": "distinct-sum",
+      "lean_fragment": "noncomputable def oeisA386705Row (n : ℕ) : Finset ℕ :=\n  (Finset.range (2 ^ (2 * n))).filter (oeisA386705Literal n)\n\nnoncomputable def oeisA386705Sum (n : ℕ) : ℤ := ∑ m ∈ oeisA386705Row n, (m : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sums and the recurrence are evaluated in $\\mathbb{Z}$.",
+      "id": "integer-arithmetic",
+      "lean_fragment": "noncomputable def oeisA386705Sum (n : ℕ) : ℤ := ∑ m ∈ oeisA386705Row n, (m : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(1)=2,\\qquad a(2)=22,\\qquad a(3)=192.$$",
+      "id": "initial-values",
+      "lean_fragment": "oeisA386705Sum 1 = 2 ∧ oeisA386705Sum 2 = 22 ∧ oeisA386705Sum 3 = 192",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and that for every integer $n\\ge 4$,\n\n$$a(n)=12a(n-1)-36a(n-2)+32a(n-3).$$",
+      "id": "universal-recurrence",
+      "lean_fragment": "∀ n : ℕ, 4 ≤ n →\n      oeisA386705Sum n = 12 * oeisA386705Sum (n - 1) - 36 * oeisA386705Sum (n - 2) +\n        32 * oeisA386705Sum (n - 3)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dedf75759102df73ce508ee6266279e04eceda37",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target formalizes canonical binary digits, matched maximal runs, finite distinct-integer rows and signed integer sums, then states the three initial equalities and the universal recurrence. The fixed Trureturing theorem proves this conjunction.",
+      "credit": "Paolo Xausa is credited on OEIS A386705, dated August 28, 2025. The FORMULA field labels the recurrence empirical, and COMMENTS connects its rows to A166751. Trureturing later proves the complete assertion in the fixed theorem full_claim.",
+      "motivation": "The empirical OEIS formula asks for an exact recurrence for sums of positive even integers whose canonical binary runs occur in equally long one-zero pairs. A recurrence determines every later row sum from three predecessors.",
+      "statement": "For each positive integer $n$, let $S_n$ be the set of positive even integers with exactly $2n$ binary digits such that each maximal run of zeros has the same length as the maximal run of ones immediately preceding it. Let $a(n)$ be the sum of the integers in $S_n$, each counted once.\n\nThe conjecture states that\n\n$$a(1)=2,\\qquad a(2)=22,\\qquad a(3)=192.$$\n\nand that for every integer $n\\ge 4$,\n\n$$a(n)=12a(n-1)-36a(n-2)+32a(n-3).$$",
+      "title": "Recurrence conjecture for sums of integers with equal paired binary runs (OEIS A386705)"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 目标采用规范二进制位、极大游程配对、有限集合去重和整数求和，完整陈述三个初值及所有合法下标的递推等式。固定上游定理证明该合取命题。",
+      "credit": "OEIS A386705 署名 Paolo Xausa，条目署期为 2025 年 8 月 28 日。公式栏将递推标为经验式，注释栏指出与 A166751 行和的关系。Trureturing 后续固定定理 full_claim 完整证明该命题。",
+      "motivation": "OEIS A386705 的经验公式要求确定规范二进制展开中一段 1 与紧随其后的 0 游程成对等长的正偶数之和的递推规律。三个初值与递推决定后续各行整数和。",
+      "statement": "对每个正整数 $n$，令 $S_n$ 为满足以下条件的正偶数所成的集合。其二进制展开恰有 $2n$ 位，且每段极大的连续 $0$ 都与紧邻在它前面的那段极大的连续 $1$ 等长。令 $a(n)$ 为 $S_n$ 中所有整数之和，每个整数只计一次。\n\n猜想断言\n\n$$a(1)=2,\\qquad a(2)=22,\\qquad a(3)=192.$$\n\n且对每个整数 $n\\ge 4$，恒有\n\n$$a(n)=12a(n-1)-36a(n-2)+32a(n-3).$$",
+      "title": "二进制游程成对等长的整数和递推猜想（OEIS A386705）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-155759-70BC-oeis-a386705-equal-binary-run-sum-recurrence",
+  "review_scope": {
+    "boundary_cases": "The three starting indices are 1, 2 and 3. For n ≥ 4 every predecessor is positive. The finite range excludes its upper endpoint, whose binary length would exceed 2n.",
+    "correspondence": {
+      "conclusion": "The complete target is the conjunction of a(1)=2, a(2)=22, a(3)=192 and the equality a(n)=12a(n-1)-36a(n-2)+32a(n-3) at every n ≥ 4.",
+      "correspondence": "The English and Chinese decoded statements and assumptions agree with the frozen README and the Lean target. The upstream definitions at lines 24–52 are identical up to declaration names, with full_claim proving the entire conjunction.",
+      "definitions": "Canonical most-significant-first binary digits are split into maximal equal-digit runs. The paired-run predicate and filtered finite set capture each eligible integer once, and the sum is ℤ-valued.",
+      "hypotheses": "The positive even integers have exactly 2n binary digits and every zero run matches the immediately preceding one run in length. The only recurrence guard is n ≥ 4.",
+      "reviewer": "site-review--iwXCThJBX1tc-9RBaZQEvXWtxwMIwVIP-1txgUDwbs",
+      "scope": "The fixed assertion follows archive lines 23–29. The source row-count description and A166751 context explain the definition. Related questions on minimal order, asymptotics, alternative bases and unequal ratios occur in the archive follow-up discussion.",
+      "source_statement": "A386705 NAME defines the literal positive even integer sum; FORMULA supplies an empirical third-order recurrence and its three initial values. OFFSET 1 fixes the index convention."
+    },
+    "dependencies": "The frozen target imports Mathlib and uses its digit, list and finite-set definitions. The fixed declaration mem_row_iff justifies the finite row bound, and full_claim supplies the exact complete result. Service elaboration and repository CI handle formal validation.",
+    "domains": "Positive integer source indices and eligible positive even integers are represented by natural numbers. All values of the row sum and signed recurrence arithmetic are in ℤ.",
+    "nonvacuity": "The source provides concrete rows and an explicit four-term row at index 3. Positive indices admit binary words of n ones followed by n zeros. The universal guard has arbitrarily large admissible indices.",
+    "preparer": "site-publication-dedf75759102df73ce508ee6266279e04eceda37",
+    "reviewer": "site-review--iwXCThJBX1tc-9RBaZQEvXWtxwMIwVIP-1txgUDwbs",
+    "source_sha256": "d55c9b9a2e2b393e9b6be00b5911e5b054eec1921bdc817da96fd7a49d0739d7",
+    "target_digest": "a8ef39b84e338f56fafd4449914371a47349fee70edb43f3b0342d373b1c0795"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paolo Xausa"
+    ],
+    "locator": "A386705, FORMULA (%F), the line beginning “Empirical”. NAME (%N) defines the sum and OFFSET (%O) gives the starting index 1.",
+    "path": "README.md",
+    "prior_credit": "Paolo Xausa is credited on OEIS A386705, whose FORMULA field labels the third-order recurrence empirical. The COMMENTS field identifies the sums as the row sums of A166751 grouped by bit length. Trureturing proves all three initial values and every recurrence instance for $n\\ge 4$ in the cited theorem D5.S1.Digit.EqualBinaryRunBridge.full_claim.",
+    "revision": "dedf75759102df73ce508ee6266279e04eceda37",
+    "sha256": "d55c9b9a2e2b393e9b6be00b5911e5b054eec1921bdc817da96fd7a49d0739d7"
+  },
+  "source_digest": "d55c9b9a2e2b393e9b6be00b5911e5b054eec1921bdc817da96fd7a49d0739d7",
+  "sources": {
+    "README.md": {
+      "sha256": "d55c9b9a2e2b393e9b6be00b5911e5b054eec1921bdc817da96fd7a49d0739d7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef oeisA386705Bits (m : ℕ) : List ℕ := (Nat.digits 2 m).reverse\n\ndef oeisA386705Matched : List (List ℕ) → Prop\n  | [] => True\n  | o :: z :: rest => (∀ d ∈ o, d = 1) ∧ (∀ d ∈ z, d = 0) ∧\n      o.length = z.length ∧ oeisA386705Matched rest\n  | [_] => False\n\ndef oeisA386705Literal (n m : ℕ) : Prop :=\n  0 < m ∧ Even m ∧ (oeisA386705Bits m).length = 2 * n ∧\n    oeisA386705Matched ((oeisA386705Bits m).splitBy (· == ·))\n\nnoncomputable instance (n m : ℕ) : Decidable (oeisA386705Literal n m) := Classical.propDecidable _\n\nnoncomputable def oeisA386705Row (n : ℕ) : Finset ℕ :=\n  (Finset.range (2 ^ (2 * n))).filter (oeisA386705Literal n)\n\nnoncomputable def oeisA386705Sum (n : ℕ) : ℤ := ∑ m ∈ oeisA386705Row n, (m : ℤ)\n\ndef wishpool_target_prop : Prop :=\n  oeisA386705Sum 1 = 2 ∧ oeisA386705Sum 2 = 22 ∧ oeisA386705Sum 3 = 192 ∧\n    ∀ n : ℕ, 4 ≤ n →\n      oeisA386705Sum n = 12 * oeisA386705Sum (n - 1) - 36 * oeisA386705Sum (n - 2) +\n        32 * oeisA386705Sum (n - 3)\n",
+    "state": "preparing",
+    "target_digest": "a8ef39b84e338f56fafd4449914371a47349fee70edb43f3b0342d373b1c0795"
+  },
+  "target_id": "proposition"
+}

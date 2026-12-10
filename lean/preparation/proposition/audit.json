@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1 the two-digit word 10 is eligible. Zero and odd numbers are excluded, and the empty index zero is outside every asserted initial or recurrence instance.",
+      "clause": "row-membership",
+      "conclusion": "The conjunction selects precisely the positive even numbers of the specified bit length having each maximal zero run paired with its preceding maximal one run.",
+      "definitions": "The literal predicate combines positivity, evenness, length exactly twice n, and the matched-run test on the canonical binary digits. This is the family in the OEIS NAME field.",
+      "dependencies": "The definition uses the canonical Nat.digits representation and List.splitBy segmentation. The fixed upstream definitions at lines 24–38 implement these exact conditions.",
+      "hypotheses": "The row requires 0 < m, Even m, exact bit length and matched runs simultaneously. The source assumptions about the binary word are conditions on membership in the set.",
+      "nonvacuity": "The original EXAMPLE lists 101010, 101100, 110010 and 111000 for n = 3, which meet the literal predicate. Positive indices admit a word of n ones followed by n zeros.",
+      "quantifiers": "The index ranges over positive integers in the source, and membership tests each natural number m. All positive integer indices and positive integer members embed uniquely in ℕ.",
+      "scope_and_credit": "OEIS A386705 NAME, line 131 of the archived HTML, gives the family; A166751 is credited in COMMENTS. The source recurrence concerns its sums.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty-list branch is the terminator after consuming all pairs. Positivity and exact bit length exclude an empty binary word at the positive indices at issue.",
+      "clause": "canonical-runs",
+      "conclusion": "Matched requires equal lengths for each consecutive one and zero run and recurses through the remainder. A single leftover run is rejected, as required for complete pairs.",
+      "definitions": "Nat.digits 2 m supplies binary digits in reverse significance order, and reverse puts the most significant digit first. splitBy on equality gives nonempty maximal equal-digit runs.",
+      "dependencies": "The literal predicate applies Matched only to splitBy groups of digits, which supplies the nonemptiness and maximality used by the recursive definition. The fixed upstream Matched is identical.",
+      "hypotheses": "For positive even m, the canonical expansion starts with one and ends with zero. Every two adjacent runs therefore have the prescribed one-then-zero order.",
+      "nonvacuity": "For m = 2 the canonical digits are [1, 0], split into two nonempty singleton runs. Their lengths agree and the recursion terminates at the empty list.",
+      "quantifiers": "Every digit in each successive one and zero run is checked by bounded universal quantifiers. Recursion checks every pair in the full list of maximal runs.",
+      "scope_and_credit": "The binary-run interpretation follows the source NAME and its explicit example. The upstream bridge formalizes the same canonical maximal-run condition without adding hypotheses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finite range starts at zero but positivity removes zero. Its excluded upper endpoint has 2n+1 binary digits and cannot contribute to the row of bit length 2n.",
+      "clause": "distinct-sum",
+      "conclusion": "The sum is the weighted row sum of actual distinct integers, with unit multiplicity for every member. It agrees with the a(n) described in NAME and COMMENTS.",
+      "definitions": "Finset.range enumerates exactly the numbers below 2^(2n), and filter selects the literal predicate. Finset summation casts each selected natural number into ℤ.",
+      "dependencies": "Fixed upstream mem_row_iff, lines 201–225, explicitly proves the bound from Nat.digits and establishes the unique positive-part encoding. Finset semantics preserve distinct membership.",
+      "hypotheses": "A positive integer of exact bit length 2n lies below 2^(2n), so the finite range contains every qualifying integer. The literal predicate supplies the remaining source conditions.",
+      "nonvacuity": "The four six-bit integers in the source example are distinct and sum to 192, illustrating the finite set interpretation and the corresponding third initial value.",
+      "quantifiers": "For each positive n, all natural numbers in the finite range satisfying the literal conditions contribute once to the sum; there is no freely chosen enumeration.",
+      "scope_and_credit": "OEIS NAME mentions the row size 2^(n-1), while the preregistered conjecture in archive lines 23–29 fixes the distinct-integer sum recurrence and initial values. The row size is descriptive context.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first recurrence index 4, the predecessors are 3, 2 and 1. The natural index arithmetic never clips a required predecessor to zero.",
+      "clause": "integer-arithmetic",
+      "conclusion": "The coefficient of the second predecessor is a signed negative contribution because the equality is evaluated in ℤ, preserving the original minus sign.",
+      "definitions": "The sum has codomain ℤ, and its summands are the casts of natural numbers into ℤ. The target recurrence consequently uses integer addition, multiplication and subtraction.",
+      "dependencies": "The codomain annotation and integer cast in oeisA386705Sum determine the arithmetic of each term. Fixed upstream a has exactly the same definition and codomain.",
+      "hypotheses": "Membership uses natural numbers for positive integers, but values of the sum have integer codomain. The guard n ≥ 4 guarantees all three index subtractions are positive.",
+      "nonvacuity": "The three explicit initial values are integers and establish meaningful concrete sums at valid positive indices. Integer arithmetic is defined for every such value.",
+      "quantifiers": "Each index has a sum with values in the integers, and every recurrence instance uses the same integer-valued function at the index and its three positive predecessors.",
+      "scope_and_credit": "The source FORMULA uses a signed sum of three earlier values. The archive lines 27–29 explicitly fix integer arithmetic and the same index guard.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All three explicit initial values precede the n ≥ 4 recurrence. They are included as separate conjuncts, including the starting index n = 1.",
+      "clause": "initial-values",
+      "conclusion": "The first sum equals 2, the second equals 22 and the third equals 192. All three equalities have the same numerals and indices as the original FORMULA.",
+      "definitions": "Every occurrence of oeisA386705Sum denotes the literal distinct-integer row sum defined above, including at the three starting indices of the sequence.",
+      "dependencies": "The proof obligation is the conjunction of the three integer equalities. The fixed upstream full_claim at lines 590–593 establishes each of these initial conjuncts.",
+      "hypotheses": "The source OFFSET begins at 1, and the formulas are asserted at the first three positive indices with no additional premise beyond the row membership conditions.",
+      "nonvacuity": "The source data list begins 2, 22, 192 and EXAMPLE enumerates the four terms contributing to 192. The equalities constrain actual sums rather than a parameter.",
+      "quantifiers": "The three equalities are individual unconditional obligations at natural indices 1, 2 and 3, conjoined inside the complete target proposition.",
+      "scope_and_credit": "The values belong to Paolo Xausa’s A386705 FORMULA at HTML line 241. Trureturing full_claim supplies the formal proof of all three alongside the recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 4 the three initial values are in range. For every larger n the same offsets stay positive, and index zero is irrelevant to this recurrence obligation.",
+      "clause": "universal-recurrence",
+      "conclusion": "The equality is oriented with a(n) on the left and coefficients 12, negative 36 and positive 32 on the right, applied in order to the first, second and third predecessors.",
+      "definitions": "oeisA386705Sum is the literal finite row sum at each of n, n-1, n-2 and n-3. Its integer codomain governs each signed arithmetic operation.",
+      "dependencies": "Fixed upstream FullClaim at lines 50–52 has the same final conjunct, and full_claim at lines 594–604 proves it for a general n and its guard.",
+      "hypotheses": "The only index hypothesis in the recurrence is 4 ≤ n, which follows the starting offset and the order-three formula. It ensures all predecessor indices are at least one.",
+      "nonvacuity": "The guard is satisfied by n = 4 and by arbitrarily large indices. The row sums are finite and defined independently of the recurrence for every such index.",
+      "quantifiers": "The universal natural-number quantifier with guard 4 ≤ n covers every integer index at least 4. There is no upper bound, existential witness or restricted subsequence.",
+      "scope_and_credit": "The original A386705 FORMULA labels this assertion empirical. The Trureturing theorem gives a complete unconditional proof of the combined initial-value and universal-recurrence target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6e0ee1e2c16cb87aff412ad841a4de7546cc6f2f74f3af344e5887a0f9a0fe68",
+  "repository": "lean4human/L4H-20261210-155759-70BC-oeis-a386705-equal-binary-run-sum-recurrence",
+  "reviewer_operation": "site-review--iwXCThJBX1tc-9RBaZQEvXWtxwMIwVIP-1txgUDwbs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README original statement and assumptions retain the entire empirical assertion in the OEIS A386705 FORMULA line, with the literal family from NAME and starting offset 1. The six anchored clauses cover literal membership, canonical maximal runs, distinct finite summation, integer arithmetic, each initial equality and every recurrence index. The source NAME also describes the cardinality 2^(n-1); archive lines 23–29 explicitly preregister the combined recurrence and initial values as the single assertion. The original entry gives numerical data and a worked row rather than a proof of the universal recurrence. The fixed Trureturing FullClaim has matching definitions and exactly the same conjunction, so full_claim covers the complete target.",
+  "source_digest": "d55c9b9a2e2b393e9b6be00b5911e5b054eec1921bdc817da96fd7a49d0739d7",
+  "target_id": "proposition"
+}
